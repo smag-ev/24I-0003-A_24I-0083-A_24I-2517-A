@@ -1,0 +1,601 @@
+case_id,tier,module,algorithm,time_s,status,ops,result,claim_check
+24-00,S,A,knapsack_dp,9e-05,OK,407,value=431 weight=40 greedy=425,claim_ok
+24-00,S,B,dijkstra,3e-05,OK,7,cost=1 bfs_route_cost=1 reach=9,
+24-00,S,F,kruskal,2e-05,OK,59,cost=449 prim=449,agree
+24-00,S,C,eft_greedy+value_dp,3e-05,OK,91,count=3 value=274,claim_ok
+24-00,S,D,heap_queue,5e-05,OK,337,released=26,
+24-00,S,E,kmp+edit+huffman,0.00042,OK,3783,patterns_match=True edit=1 huffman_bits=1134,counts_ok
+24-00,S,G,mcm_dp+rod_dp,4e-05,OK,99,mcm=166200 drum=3888,claim_ok
+24-00,S,H1,sat_backtracking,0.00021,OK,8,satisfiable,verified
+24-00,S,H2,subset_backtracking,5e-05,OK,84,selected=4,verified
+24-00,S,H3,tour_branch_bound,0.06744,OK,47350,length=3668 planted=3808 exact=True,claim_ok
+24-00,S,H4,vertex_cover_search,0.0001,OK,15,cover=4 k=4,claim_ok
+24-00,S,I,closest_dc+karatsuba,0.00039,OK,1731,d2=3221 product_digits=104,product_ok
+24-01,S,A,knapsack_dp,0.00018,OK,1052,value=582 weight=69 greedy=574,claim_ok
+24-01,S,B,dijkstra,1e-05,OK,5,cost=16 bfs_route_cost=16 reach=12,
+24-01,S,F,kruskal,2e-05,OK,66,cost=404 prim=404,agree
+24-01,S,C,eft_greedy+value_dp,2e-05,OK,68,count=3 value=270,claim_ok
+24-01,S,D,heap_queue,6e-05,OK,488,released=34,
+24-01,S,E,kmp+edit+huffman,0.00045,OK,5235,patterns_match=True edit=1 huffman_bits=2317,counts_ok
+24-01,S,G,mcm_dp+rod_dp,2e-05,OK,38,mcm=207494 drum=1610,claim_ok
+24-01,S,H1,sat_backtracking,0.00012,OK,8,satisfiable,verified
+24-01,S,H2,subset_backtracking,4e-05,OK,59,selected=3,verified
+24-01,S,H3,tour_branch_bound,0.00227,OK,1562,length=3346 planted=3408 exact=True,claim_ok
+24-01,S,H4,vertex_cover_search,4e-05,OK,6,cover=2 k=2,claim_ok
+24-01,S,I,closest_dc+karatsuba,0.00058,OK,2271,d2=12809 product_digits=136,product_ok
+24-02,S,A,knapsack_dp,6e-05,OK,276,value=381 weight=27 greedy=381,claim_ok
+24-02,S,B,dijkstra,1e-05,OK,7,cost=1 bfs_route_cost=1 reach=9,
+24-02,S,F,kruskal,1e-05,OK,61,cost=240 prim=240,agree
+24-02,S,C,eft_greedy+value_dp,1e-05,OK,62,count=2 value=172,claim_ok
+24-02,S,D,heap_queue,4e-05,OK,338,released=25,
+24-02,S,E,kmp+edit+huffman,0.00033,OK,3768,patterns_match=True edit=1 huffman_bits=1377,counts_ok
+24-02,S,G,mcm_dp+rod_dp,3e-05,OK,93,mcm=39768 drum=3984,claim_ok
+24-02,S,H1,sat_backtracking,0.00011,OK,7,satisfiable,verified
+24-02,S,H2,subset_backtracking,7e-05,OK,205,selected=4,verified
+24-02,S,H3,tour_branch_bound,0.00206,OK,1420,length=2360 planted=2512 exact=True,claim_ok
+24-02,S,H4,vertex_cover_search,4e-05,OK,10,cover=3 k=4,claim_ok
+24-02,S,I,closest_dc+karatsuba,0.00037,OK,1895,d2=10441 product_digits=112,product_ok
+24-03,S,A,knapsack_dp,4e-05,OK,167,value=356 weight=25 greedy=356,claim_ok
+24-03,S,B,dijkstra,1e-05,OK,13,cost=1 bfs_route_cost=1 reach=9,
+24-03,S,F,kruskal,2e-05,OK,83,cost=296 prim=296,agree
+24-03,S,C,eft_greedy+value_dp,2e-05,OK,121,count=3 value=264,claim_ok
+24-03,S,D,heap_queue,3e-05,OK,116,released=13,
+24-03,S,E,kmp+edit+huffman,0.00044,OK,5296,patterns_match=True edit=1 huffman_bits=2597,counts_ok
+24-03,S,G,mcm_dp+rod_dp,3e-05,OK,115,mcm=768816 drum=4312,claim_ok
+24-03,S,H1,sat_backtracking,4e-05,OK,5,satisfiable,verified
+24-03,S,H2,subset_backtracking,2e-05,OK,21,selected=2,verified
+24-03,S,H3,tour_branch_bound,0.00012,OK,65,length=2934 planted=3212 exact=True,claim_ok
+24-03,S,H4,vertex_cover_search,3e-05,OK,10,cover=3 k=4,claim_ok
+24-03,S,I,closest_dc+karatsuba,0.00014,OK,747,d2=3330 product_digits=64,product_ok
+24-04,S,A,knapsack_dp,4e-05,OK,130,value=310 weight=15 greedy=310,claim_ok
+24-04,S,B,dijkstra,1e-05,OK,5,cost=38 bfs_route_cost=38 reach=6,
+24-04,S,F,kruskal,1e-05,OK,27,cost=292 prim=292,agree
+24-04,S,C,eft_greedy+value_dp,2e-05,OK,136,count=6 value=215,claim_ok
+24-04,S,D,heap_queue,2e-05,OK,155,released=16,
+24-04,S,E,kmp+edit+huffman,0.00037,OK,4633,patterns_match=True edit=1 huffman_bits=2292,counts_ok
+24-04,S,G,mcm_dp+rod_dp,2e-05,OK,42,mcm=127092 drum=3608,claim_ok
+24-04,S,H1,sat_backtracking,9e-05,OK,8,satisfiable,verified
+24-04,S,H2,subset_backtracking,3e-05,OK,64,selected=6,verified
+24-04,S,H3,tour_branch_bound,0.00036,OK,231,length=1816 planted=1924 exact=True,claim_ok
+24-04,S,H4,vertex_cover_search,2e-05,OK,6,cover=2 k=2,claim_ok
+24-04,S,I,closest_dc+karatsuba,0.0003,OK,1248,d2=1460 product_digits=88,product_ok
+24-05,S,A,knapsack_dp,6e-05,OK,360,value=299 weight=36 greedy=293,claim_ok
+24-05,S,B,dijkstra,1e-05,OK,7,cost=1 bfs_route_cost=1 reach=12,
+24-05,S,F,kruskal,2e-05,OK,82,cost=323 prim=323,agree
+24-05,S,C,eft_greedy+value_dp,1e-05,OK,69,count=2 value=140,claim_ok
+24-05,S,D,heap_queue,6e-05,OK,577,released=36,
+24-05,S,E,kmp+edit+huffman,0.00044,OK,5240,patterns_match=True edit=1 huffman_bits=2064,counts_ok
+24-05,S,G,mcm_dp+rod_dp,3e-05,OK,120,mcm=393706 drum=2926,claim_ok
+24-05,S,H1,sat_backtracking,7e-05,OK,5,satisfiable,verified
+24-05,S,H2,subset_backtracking,6e-05,OK,168,selected=5,verified
+24-05,S,H3,tour_branch_bound,0.00012,OK,65,length=3012 planted=3332 exact=True,claim_ok
+24-05,S,H4,vertex_cover_search,2e-05,OK,6,cover=2 k=2,claim_ok
+24-05,S,I,closest_dc+karatsuba,0.00034,OK,1686,d2=17440 product_digits=104,product_ok
+24-06,S,A,knapsack_dp,0.00013,OK,881,value=530 weight=56 greedy=521,claim_ok
+24-06,S,B,dijkstra,1e-05,OK,9,cost=1 bfs_route_cost=1 reach=10,
+24-06,S,F,kruskal,2e-05,OK,62,cost=248 prim=248,agree
+24-06,S,C,eft_greedy+value_dp,1e-05,OK,62,count=3 value=212,claim_ok
+24-06,S,D,heap_queue,2e-05,OK,108,released=11,
+24-06,S,E,kmp+edit+huffman,0.00036,OK,4272,patterns_match=True edit=1 huffman_bits=1920,counts_ok
+24-06,S,G,mcm_dp+rod_dp,2e-05,OK,34,mcm=218680 drum=1736,claim_ok
+24-06,S,H1,sat_backtracking,0.00012,OK,7,satisfiable,verified
+24-06,S,H2,subset_backtracking,2e-05,OK,40,selected=3,verified
+24-06,S,H3,tour_branch_bound,0.00011,OK,65,length=3268 planted=3668 exact=True,claim_ok
+24-06,S,H4,vertex_cover_search,1e-05,OK,6,cover=2 k=3,claim_ok
+24-06,S,I,closest_dc+karatsuba,0.00066,OK,2773,d2=38450 product_digits=152,product_ok
+24-07,S,A,knapsack_dp,3e-05,OK,144,value=234 weight=27 greedy=220,claim_ok
+24-07,S,B,dijkstra,1e-05,OK,13,cost=49 bfs_route_cost=49 reach=9,
+24-07,S,F,kruskal,1e-05,OK,45,cost=541 prim=541,agree
+24-07,S,C,eft_greedy+value_dp,2e-05,OK,75,count=4 value=287,claim_ok
+24-07,S,D,heap_queue,4e-05,OK,357,released=27,
+24-07,S,E,kmp+edit+huffman,0.0003,OK,3383,patterns_match=True edit=1 huffman_bits=1135,counts_ok
+24-07,S,G,mcm_dp+rod_dp,5e-05,OK,112,mcm=250815 drum=4238,claim_ok
+24-07,S,H1,sat_backtracking,0.00033,OK,9,satisfiable,verified
+24-07,S,H2,subset_backtracking,0.00011,OK,397,selected=7,verified
+24-07,S,H3,tour_branch_bound,0.03924,OK,29116,length=3312 planted=3858 exact=True,claim_ok
+24-07,S,H4,vertex_cover_search,3e-05,OK,6,cover=2 k=2,claim_ok
+24-07,S,I,closest_dc+karatsuba,0.00027,OK,842,d2=4481 product_digits=72,product_ok
+24-08,S,A,knapsack_dp,5e-05,OK,209,value=282 weight=32 greedy=282,claim_ok
+24-08,S,B,dijkstra,1e-05,OK,9,cost=1 bfs_route_cost=1 reach=12,
+24-08,S,F,kruskal,2e-05,OK,84,cost=316 prim=316,agree
+24-08,S,C,eft_greedy+value_dp,2e-05,OK,143,count=2 value=166,claim_ok
+24-08,S,D,heap_queue,4e-05,OK,347,released=25,
+24-08,S,E,kmp+edit+huffman,0.00036,OK,4583,patterns_match=True edit=1 huffman_bits=2250,counts_ok
+24-08,S,G,mcm_dp+rod_dp,3e-05,OK,51,mcm=276180 drum=3296,claim_ok
+24-08,S,H1,sat_backtracking,5e-05,OK,6,satisfiable,verified
+24-08,S,H2,subset_backtracking,1e-05,OK,18,selected=2,verified
+24-08,S,H3,tour_branch_bound,0.00236,OK,1564,length=3460 planted=3858 exact=True,claim_ok
+24-08,S,H4,vertex_cover_search,3e-05,OK,10,cover=3 k=4,claim_ok
+24-08,S,I,closest_dc+karatsuba,0.00016,OK,750,d2=24005 product_digits=64,product_ok
+24-09,S,A,knapsack_dp,4e-05,OK,234,value=329 weight=34 greedy=329,claim_ok
+24-09,S,B,dijkstra,1e-05,OK,19,cost=26 bfs_route_cost=26 reach=7,
+24-09,S,F,kruskal,1e-05,OK,65,cost=187 prim=187,agree
+24-09,S,C,eft_greedy+value_dp,2e-05,OK,76,count=2 value=173,claim_ok
+24-09,S,D,heap_queue,3e-05,OK,147,released=14,
+24-09,S,E,kmp+edit+huffman,0.00035,OK,3992,patterns_match=True edit=1 huffman_bits=1615,counts_ok
+24-09,S,G,mcm_dp+rod_dp,2e-05,OK,25,mcm=69080 drum=1245,claim_ok
+24-09,S,H1,sat_backtracking,0.00012,OK,8,satisfiable,verified
+24-09,S,H2,subset_backtracking,4e-05,OK,113,selected=3,verified
+24-09,S,H3,tour_branch_bound,0.00235,OK,1415,length=2696 planted=2696 exact=True,claim_ok
+24-09,S,H4,vertex_cover_search,3e-05,OK,6,cover=2 k=2,claim_ok
+24-09,S,I,closest_dc+karatsuba,0.00022,OK,753,d2=3985 product_digits=64,product_ok
+24-10,S,A,knapsack_dp,0.00014,OK,982,value=484 weight=63 greedy=479,claim_ok
+24-10,S,B,dijkstra,1e-05,OK,5,cost=3 bfs_route_cost=3 reach=9,
+24-10,S,F,kruskal,1e-05,OK,47,cost=331 prim=331,agree
+24-10,S,C,eft_greedy+value_dp,2e-05,OK,142,count=4 value=299,claim_ok
+24-10,S,D,heap_queue,5e-05,OK,467,released=32,
+24-10,S,E,kmp+edit+huffman,0.00029,OK,3510,patterns_match=True edit=1 huffman_bits=1408,counts_ok
+24-10,S,G,mcm_dp+rod_dp,3e-05,OK,112,mcm=226032 drum=6344,claim_ok
+24-10,S,H1,sat_backtracking,0.00012,OK,7,satisfiable,verified
+24-10,S,H2,subset_backtracking,1e-05,OK,3,selected=2,verified
+24-10,S,H3,tour_branch_bound,0.00211,OK,1383,length=3256 planted=4122 exact=True,claim_ok
+24-10,S,H4,vertex_cover_search,3e-05,OK,10,cover=3 k=3,claim_ok
+24-10,S,I,closest_dc+karatsuba,0.00069,OK,2795,d2=6309 product_digits=152,product_ok
+24-11,S,A,knapsack_dp,8e-05,OK,435,value=437 weight=44 greedy=434,claim_ok
+24-11,S,B,dijkstra,1e-05,OK,7,cost=28 bfs_route_cost=28 reach=9,
+24-11,S,F,kruskal,1e-05,OK,62,cost=287 prim=287,agree
+24-11,S,C,eft_greedy+value_dp,2e-05,OK,147,count=4 value=226,claim_ok
+24-11,S,D,heap_queue,5e-05,OK,408,released=29,
+24-11,S,E,kmp+edit+huffman,0.00036,OK,4389,patterns_match=True edit=1 huffman_bits=1795,counts_ok
+24-11,S,G,mcm_dp+rod_dp,4e-05,OK,99,mcm=26632 drum=1320,claim_ok
+24-11,S,H1,sat_backtracking,0.0001,OK,8,satisfiable,verified
+24-11,S,H2,subset_backtracking,4e-05,OK,101,selected=5,verified
+24-11,S,H3,tour_branch_bound,0.04605,OK,33808,length=3100 planted=3166 exact=True,claim_ok
+24-11,S,H4,vertex_cover_search,3e-05,OK,10,cover=3 k=4,claim_ok
+24-11,S,I,closest_dc+karatsuba,0.00031,OK,1405,d2=8314 product_digits=96,product_ok
+24-12,S,A,knapsack_dp,5e-05,OK,192,value=327 weight=22 greedy=327,claim_ok
+24-12,S,B,dijkstra,2e-05,OK,11,cost=51 bfs_route_cost=51 reach=8,
+24-12,S,F,kruskal,1e-05,OK,47,cost=315 prim=315,agree
+24-12,S,C,eft_greedy+value_dp,2e-05,OK,139,count=4 value=240,claim_ok
+24-12,S,D,heap_queue,4e-05,OK,357,released=27,
+24-12,S,E,kmp+edit+huffman,0.00048,OK,5234,patterns_match=True edit=1 huffman_bits=2200,counts_ok
+24-12,S,G,mcm_dp+rod_dp,3e-05,OK,64,mcm=45096 drum=3880,claim_ok
+24-12,S,H1,sat_backtracking,7e-05,OK,6,satisfiable,verified
+24-12,S,H2,subset_backtracking,8e-05,OK,237,selected=7,verified
+24-12,S,H3,tour_branch_bound,0.03641,OK,29044,length=3998 planted=4150 exact=True,claim_ok
+24-12,S,H4,vertex_cover_search,8e-05,OK,21,cover=5 k=6,claim_ok
+24-12,S,I,closest_dc+karatsuba,0.00025,OK,946,d2=51844 product_digits=80,product_ok
+24-13,S,A,knapsack_dp,5e-05,OK,372,value=241 weight=51 greedy=241,claim_ok
+24-13,S,B,dijkstra,3e-05,OK,7,cost=20 bfs_route_cost=20 reach=7,
+24-13,S,F,kruskal,1e-05,OK,37,cost=183 prim=183,agree
+24-13,S,C,eft_greedy+value_dp,2e-05,OK,61,count=4 value=167,claim_ok
+24-13,S,D,heap_queue,3e-05,OK,212,released=19,
+24-13,S,E,kmp+edit+huffman,0.00035,OK,4307,patterns_match=True edit=1 huffman_bits=1979,counts_ok
+24-13,S,G,mcm_dp+rod_dp,3e-05,OK,34,mcm=161568 drum=930,claim_ok
+24-13,S,H1,sat_backtracking,0.00014,OK,7,satisfiable,verified
+24-13,S,H2,subset_backtracking,7e-05,OK,203,selected=4,verified
+24-13,S,H3,tour_branch_bound,0.00135,OK,1050,length=3390 planted=3452 exact=True,claim_ok
+24-13,S,H4,vertex_cover_search,3e-05,OK,10,cover=3 k=3,claim_ok
+24-13,S,I,closest_dc+karatsuba,0.00021,OK,853,d2=9172 product_digits=72,product_ok
+24-14,S,A,knapsack_dp,7e-05,OK,424,value=375 weight=40 greedy=366,claim_ok
+24-14,S,B,dijkstra,1e-05,OK,17,cost=38 bfs_route_cost=49 reach=7,
+24-14,S,F,kruskal,1e-05,OK,46,cost=104 prim=104,agree
+24-14,S,C,eft_greedy+value_dp,2e-05,OK,151,count=2 value=175,claim_ok
+24-14,S,D,heap_queue,3e-05,OK,208,released=18,
+24-14,S,E,kmp+edit+huffman,0.00027,OK,3185,patterns_match=True edit=1 huffman_bits=1063,counts_ok
+24-14,S,G,mcm_dp+rod_dp,2e-05,OK,101,mcm=209355 drum=6227,claim_ok
+24-14,S,H1,sat_backtracking,5e-05,OK,4,satisfiable,verified
+24-14,S,H2,subset_backtracking,2e-05,OK,31,selected=3,verified
+24-14,S,H3,tour_branch_bound,0.0001,OK,63,length=2470 planted=2470 exact=True,claim_ok
+24-14,S,H4,vertex_cover_search,2e-05,OK,6,cover=2 k=2,claim_ok
+24-14,S,I,closest_dc+karatsuba,0.00034,OK,1701,d2=58804 product_digits=104,product_ok
+24-15,S,A,knapsack_dp,9e-05,OK,587,value=703 weight=50 greedy=703,claim_ok
+24-15,S,B,dijkstra,1e-05,OK,28,cost=48 bfs_route_cost=48 reach=6,
+24-15,S,F,kruskal,1e-05,OK,55,cost=299 prim=299,agree
+24-15,S,C,eft_greedy+value_dp,2e-05,OK,91,count=3 value=209,claim_ok
+24-15,S,D,heap_queue,5e-05,OK,480,released=32,
+24-15,S,E,kmp+edit+huffman,0.00043,OK,5374,patterns_match=True edit=1 huffman_bits=2535,counts_ok
+24-15,S,G,mcm_dp+rod_dp,3e-05,OK,99,mcm=41406 drum=738,claim_ok
+24-15,S,H1,sat_backtracking,0.00013,OK,5,satisfiable,verified
+24-15,S,H2,subset_backtracking,4e-05,OK,97,selected=3,verified
+24-15,S,H3,tour_branch_bound,0.0019,OK,1311,length=3620 planted=4006 exact=True,claim_ok
+24-15,S,H4,vertex_cover_search,2e-05,OK,10,cover=3 k=3,claim_ok
+24-15,S,I,closest_dc+karatsuba,0.00031,OK,1695,d2=4900 product_digits=104,product_ok
+24-16,S,A,knapsack_dp,0.00023,OK,1874,value=883 weight=99 greedy=865,claim_ok
+24-16,S,B,dijkstra,1e-05,OK,5,cost=58 bfs_route_cost=58 reach=7,
+24-16,S,F,kruskal,1e-05,OK,37,cost=158 prim=158,agree
+24-16,S,C,eft_greedy+value_dp,2e-05,OK,134,count=5 value=344,claim_ok
+24-16,S,D,heap_queue,3e-05,OK,127,released=13,
+24-16,S,E,kmp+edit+huffman,0.00031,OK,3410,patterns_match=True edit=1 huffman_bits=1242,counts_ok
+24-16,S,G,mcm_dp+rod_dp,3e-05,OK,57,mcm=34452 drum=1832,claim_ok
+24-16,S,H1,sat_backtracking,7e-05,OK,6,satisfiable,verified
+24-16,S,H2,subset_backtracking,6e-05,OK,133,selected=6,verified
+24-16,S,H3,tour_branch_bound,0.00011,OK,62,length=3520 planted=3520 exact=True,claim_ok
+24-16,S,H4,vertex_cover_search,3e-05,OK,10,cover=3 k=3,claim_ok
+24-16,S,I,closest_dc+karatsuba,0.00067,OK,2887,d2=123313 product_digits=160,product_ok
+24-17,S,A,knapsack_dp,0.00019,OK,1242,value=595 weight=80 greedy=563,claim_ok
+24-17,S,B,dijkstra,1e-05,OK,11,cost=4 bfs_route_cost=4 reach=8,
+24-17,S,F,kruskal,1e-05,OK,52,cost=433 prim=433,agree
+24-17,S,C,eft_greedy+value_dp,2e-05,OK,122,count=4 value=251,claim_ok
+24-17,S,D,heap_queue,4e-05,OK,283,released=23,
+24-17,S,E,kmp+edit+huffman,0.00027,OK,3084,patterns_match=True edit=1 huffman_bits=979,counts_ok
+24-17,S,G,mcm_dp+rod_dp,4e-05,OK,81,mcm=184111 drum=3630,claim_ok
+24-17,S,H1,sat_backtracking,0.0001,OK,9,satisfiable,verified
+24-17,S,H2,subset_backtracking,2e-05,OK,37,selected=5,verified
+24-17,S,H3,tour_branch_bound,0.05133,OK,37696,length=3468 planted=3712 exact=True,claim_ok
+24-17,S,H4,vertex_cover_search,5e-05,OK,15,cover=4 k=4,claim_ok
+24-17,S,I,closest_dc+karatsuba,0.00061,OK,2161,d2=21053 product_digits=136,product_ok
+24-18,S,A,knapsack_dp,6e-05,OK,307,value=347 weight=41 greedy=342,claim_ok
+24-18,S,B,dijkstra,2e-05,OK,19,cost=47 bfs_route_cost=47 reach=8,
+24-18,S,F,kruskal,1e-05,OK,48,cost=260 prim=260,agree
+24-18,S,C,eft_greedy+value_dp,3e-05,OK,143,count=5 value=319,claim_ok
+24-18,S,D,heap_queue,2e-05,OK,90,released=10,
+24-18,S,E,kmp+edit+huffman,0.00045,OK,5192,patterns_match=True edit=1 huffman_bits=2346,counts_ok
+24-18,S,G,mcm_dp+rod_dp,2e-05,OK,65,mcm=718227 drum=3630,claim_ok
+24-18,S,H1,sat_backtracking,0.00013,OK,8,satisfiable,verified
+24-18,S,H2,subset_backtracking,6e-05,OK,130,selected=6,verified
+24-18,S,H3,tour_branch_bound,0.10448,OK,66391,length=2486 planted=2612 exact=True,claim_ok
+24-18,S,H4,vertex_cover_search,6e-05,OK,15,cover=4 k=4,claim_ok
+24-18,S,I,closest_dc+karatsuba,0.00024,OK,863,d2=2762 product_digits=72,product_ok
+24-19,S,A,knapsack_dp,5e-05,OK,285,value=286 weight=30 greedy=271,claim_ok
+24-19,S,B,dijkstra,1e-05,OK,7,cost=41 bfs_route_cost=41 reach=9,
+24-19,S,F,kruskal,1e-05,OK,46,cost=183 prim=183,agree
+24-19,S,C,eft_greedy+value_dp,3e-05,OK,135,count=6 value=378,claim_ok
+24-19,S,D,heap_queue,2e-05,OK,133,released=15,
+24-19,S,E,kmp+edit+huffman,0.00035,OK,4174,patterns_match=True edit=1 huffman_bits=1688,counts_ok
+24-19,S,G,mcm_dp+rod_dp,3e-05,OK,81,mcm=255248 drum=2118,claim_ok
+24-19,S,H1,sat_backtracking,0.00014,OK,8,satisfiable,verified
+24-19,S,H2,subset_backtracking,1e-05,OK,11,selected=3,verified
+24-19,S,H3,tour_branch_bound,0.00038,OK,249,length=2626 planted=2626 exact=True,claim_ok
+24-19,S,H4,vertex_cover_search,2e-05,OK,6,cover=2 k=3,claim_ok
+24-19,S,I,closest_dc+karatsuba,0.00025,OK,1259,d2=9040 product_digits=88,product_ok
+24-20,M,A,knapsack_dp,0.0026,OK,24863,value=3079 weight=323 greedy=3073,
+24-20,M,B,dijkstra,2e-05,OK,13,cost=3 bfs_route_cost=3 reach=143,
+24-20,M,F,kruskal,0.00023,OK,1120,cost=5686 prim=5686,agree
+24-20,M,C,eft_greedy+value_dp,0.00026,OK,2497,count=2 value=104,
+24-20,M,D,heap_queue,0.0025,OK,34205,released=892,
+24-20,M,E,kmp+edit+huffman,0.00239,OK,29299,patterns_match=True edit=1 huffman_bits=13536,counts_ok
+24-20,M,G,mcm_dp+rod_dp,0.0013,OK,8310,mcm=266934 drum=26210,
+24-20,M,H1,sat_backtracking,0.00147,OK,25,satisfiable,verified
+24-20,M,H2,subset_backtracking,8e-05,OK,240,selected=11,verified
+24-20,M,H3,tour_branch_bound,0.24216,OK,179577,length=3824 planted=3888 exact=True,
+24-20,M,H4,vertex_cover_search,0.00033,OK,66,cover=10 k=14,
+24-20,M,I,closest_dc+karatsuba,0.00618,OK,25717,d2=19652 product_digits=631,product_ok
+24-21,M,A,knapsack_dp,0.00723,OK,72580,value=5381 weight=437 greedy=5381,
+24-21,M,B,dijkstra,3e-05,OK,47,cost=57 bfs_route_cost=57 reach=65,
+24-21,M,F,kruskal,0.00015,OK,651,cost=1845 prim=1845,agree
+24-21,M,C,eft_greedy+value_dp,0.00019,OK,1617,count=25 value=1596,
+24-21,M,D,heap_queue,0.00203,OK,25499,released=714,
+24-21,M,E,kmp+edit+huffman,0.0035,OK,43936,patterns_match=True edit=1 huffman_bits=20600,counts_ok
+24-21,M,G,mcm_dp+rod_dp,0.00243,OK,9159,mcm=330000 drum=63488,
+24-21,M,H1,sat_backtracking,0.00054,OK,17,satisfiable,verified
+24-21,M,H2,subset_backtracking,5e-05,OK,135,selected=9,verified
+24-21,M,H3,tour_nn_2opt,0.00016,OK,182,length=4566 planted=4636 exact=False,
+24-21,M,H4,vertex_cover_search,0.00018,OK,36,cover=7 k=7,
+24-21,M,I,closest_dc+karatsuba,0.01139,OK,59601,d2=3805 product_digits=1000,product_ok
+24-22,M,A,knapsack_dp,0.00393,OK,39799,value=3701 weight=407 greedy=3676,
+24-22,M,B,dijkstra,1e-05,OK,5,cost=50 bfs_route_cost=50 reach=40,
+24-22,M,F,kruskal,3e-05,OK,218,cost=1666 prim=1666,agree
+24-22,M,C,eft_greedy+value_dp,0.00021,OK,1857,count=31 value=1759,
+24-22,M,D,heap_queue,0.0012,OK,14430,released=452,
+24-22,M,E,kmp+edit+huffman,0.00602,OK,80562,patterns_match=True edit=1 huffman_bits=45318,counts_ok
+24-22,M,G,mcm_dp+rod_dp,0.00052,OK,3741,mcm=115882 drum=14574,
+24-22,M,H1,sat_backtracking,0.0007,OK,17,satisfiable,verified
+24-22,M,H2,subset_backtracking,8e-05,OK,243,selected=8,verified
+24-22,M,H3,tour_branch_bound,0.08743,OK,70973,length=2366 planted=2366 exact=True,
+24-22,M,H4,vertex_cover_search,0.00023,OK,55,cover=9 k=12,
+24-22,M,I,closest_dc+karatsuba,0.00806,OK,39551,d2=1556 product_digits=799,product_ok
+24-23,M,A,knapsack_dp,0.00225,OK,22317,value=3201 weight=296 greedy=3198,
+24-23,M,B,dijkstra,1e-05,OK,5,cost=33 bfs_route_cost=33 reach=49,
+24-23,M,F,kruskal,7e-05,OK,377,cost=1953 prim=1953,agree
+24-23,M,C,eft_greedy+value_dp,0.00034,OK,2946,count=32 value=2178,
+24-23,M,D,heap_queue,0.00052,OK,5549,released=211,
+24-23,M,E,kmp+edit+huffman,0.00208,OK,23813,patterns_match=True edit=1 huffman_bits=13338,counts_ok
+24-23,M,G,mcm_dp+rod_dp,0.00076,OK,7855,mcm=1046746 drum=9720,
+24-23,M,H1,sat_backtracking,0.00065,OK,19,satisfiable,verified
+24-23,M,H2,subset_backtracking,0.00026,OK,665,selected=9,verified
+24-23,M,H3,tour_nn_2opt,0.0002,OK,234,length=4868 planted=5622 exact=False,
+24-23,M,H4,vertex_cover_search,5e-05,OK,10,cover=3 k=3,
+24-23,M,I,closest_dc+karatsuba,0.00605,OK,24380,d2=2340 product_digits=616,product_ok
+24-24,M,A,knapsack_dp,0.00419,OK,42243,value=3837 weight=344 greedy=3837,
+24-24,M,B,dijkstra,1e-05,OK,5,cost=50 bfs_route_cost=50 reach=75,
+24-24,M,F,kruskal,8e-05,OK,523,cost=3025 prim=3025,agree
+24-24,M,C,eft_greedy+value_dp,0.00019,OK,1504,count=21 value=1478,
+24-24,M,D,heap_queue,0.00242,OK,32623,released=874,
+24-24,M,E,kmp+edit+huffman,0.00472,OK,66332,patterns_match=True edit=1 huffman_bits=41067,counts_ok
+24-24,M,G,mcm_dp+rod_dp,0.00192,OK,19516,mcm=145980 drum=29374,
+24-24,M,H1,sat_backtracking,0.00109,OK,20,satisfiable,verified
+24-24,M,H2,subset_backtracking,7e-05,OK,212,selected=8,verified
+24-24,M,H3,tour_nn_2opt,0.00025,OK,330,length=3794 planted=4346 exact=False,
+24-24,M,H4,vertex_cover_search,8e-05,OK,15,cover=4 k=4,
+24-24,M,I,closest_dc+karatsuba,0.01132,OK,59026,d2=1465 product_digits=999,product_ok
+24-25,M,A,knapsack_dp,0.00123,OK,11676,value=1943 weight=221 greedy=1942,
+24-25,M,B,dijkstra,1e-05,OK,5,cost=40 bfs_route_cost=40 reach=63,
+24-25,M,F,kruskal,7e-05,OK,382,cost=2449 prim=2449,agree
+24-25,M,C,eft_greedy+value_dp,0.00025,OK,2198,count=32 value=1982,
+24-25,M,D,heap_queue,0.00198,OK,25353,released=739,
+24-25,M,E,kmp+edit+huffman,0.00242,OK,33711,patterns_match=True edit=1 huffman_bits=21322,counts_ok
+24-25,M,G,mcm_dp+rod_dp,0.00081,OK,4578,mcm=161098 drum=44896,
+24-25,M,H1,sat_backtracking,0.00033,OK,11,satisfiable,verified
+24-25,M,H2,subset_backtracking,0.00012,OK,409,selected=6,verified
+24-25,M,H3,tour_nn_2opt,0.00017,OK,198,length=4562 planted=5404 exact=False,
+24-25,M,H4,vertex_cover_search,0.00029,OK,78,cover=11 k=15,
+24-25,M,I,closest_dc+karatsuba,0.00315,OK,16537,d2=4993 product_digits=440,product_ok
+24-26,M,A,knapsack_dp,0.009,OK,95731,value=5748 weight=660 greedy=5738,
+24-26,M,B,dijkstra,2e-05,OK,13,cost=25 bfs_route_cost=25 reach=150,
+24-26,M,F,kruskal,0.00017,OK,1186,cost=5819 prim=5819,agree
+24-26,M,C,eft_greedy+value_dp,0.00017,OK,2045,count=2 value=180,
+24-26,M,D,heap_queue,0.00199,OK,24621,released=694,
+24-26,M,E,kmp+edit+huffman,0.00334,OK,37102,patterns_match=True edit=1 huffman_bits=12509,counts_ok
+24-26,M,G,mcm_dp+rod_dp,0.00159,OK,7877,mcm=164028 drum=43923,
+24-26,M,H1,sat_backtracking,0.00068,OK,15,satisfiable,verified
+24-26,M,H2,subset_backtracking,5e-05,OK,84,selected=9,verified
+24-26,M,H3,tour_nn_2opt,0.00012,OK,110,length=4586 planted=6066 exact=False,
+24-26,M,H4,vertex_cover_search,0.00038,OK,78,cover=11 k=16,
+24-26,M,I,closest_dc+karatsuba,0.01119,OK,59479,d2=11285 product_digits=1000,product_ok
+24-27,M,A,knapsack_dp,0.00776,OK,78876,value=5165 weight=611 greedy=5164,
+24-27,M,B,dijkstra,2e-05,OK,17,cost=19 bfs_route_cost=19 reach=34,
+24-27,M,F,kruskal,5e-05,OK,328,cost=1053 prim=1053,agree
+24-27,M,C,eft_greedy+value_dp,0.00027,OK,2244,count=27 value=1547,
+24-27,M,D,heap_queue,0.00099,OK,13237,released=418,
+24-27,M,E,kmp+edit+huffman,0.00471,OK,64366,patterns_match=True edit=1 huffman_bits=40611,counts_ok
+24-27,M,G,mcm_dp+rod_dp,0.00217,OK,4601,mcm=468076 drum=29070,
+24-27,M,H1,sat_backtracking,0.00064,OK,18,satisfiable,verified
+24-27,M,H2,subset_backtracking,5e-05,OK,123,selected=10,verified
+24-27,M,H3,tour_nn_2opt,0.00019,OK,198,length=3872 planted=5052 exact=False,
+24-27,M,H4,vertex_cover_search,6e-05,OK,15,cover=4 k=4,
+24-27,M,I,closest_dc+karatsuba,0.01166,OK,59201,d2=5450 product_digits=1000,product_ok
+24-28,M,A,knapsack_dp,0.00067,OK,6004,value=1807 weight=119 greedy=1807,
+24-28,M,B,dijkstra,1e-05,OK,5,cost=37 bfs_route_cost=37 reach=72,
+24-28,M,F,kruskal,6e-05,OK,384,cost=3479 prim=3479,agree
+24-28,M,C,eft_greedy+value_dp,0.00024,OK,2019,count=29 value=1767,
+24-28,M,D,heap_queue,0.00152,OK,21039,released=599,
+24-28,M,E,kmp+edit+huffman,0.00542,OK,75860,patterns_match=True edit=1 huffman_bits=49868,counts_ok
+24-28,M,G,mcm_dp+rod_dp,0.00166,OK,3481,mcm=232983 drum=19418,
+24-28,M,H1,sat_backtracking,0.00064,OK,14,satisfiable,verified
+24-28,M,H2,subset_backtracking,2e-05,OK,27,selected=7,verified
+24-28,M,H3,tour_nn_2opt,0.00015,OK,165,length=3718 planted=3994 exact=False,
+24-28,M,H4,vertex_cover_search,0.00015,OK,36,cover=7 k=11,
+24-28,M,I,closest_dc+karatsuba,0.00292,OK,15209,d2=3970 product_digits=424,product_ok
+24-29,M,A,knapsack_dp,0.00938,OK,99734,value=5686 weight=625 greedy=5683,
+24-29,M,B,dijkstra,1e-05,OK,5,cost=39 bfs_route_cost=39 reach=48,
+24-29,M,F,kruskal,7e-05,OK,352,cost=2024 prim=2024,agree
+24-29,M,C,eft_greedy+value_dp,0.00012,OK,985,count=20 value=1269,
+24-29,M,D,heap_queue,0.0025,OK,33827,released=892,
+24-29,M,E,kmp+edit+huffman,0.00527,OK,57294,patterns_match=True edit=1 huffman_bits=23791,counts_ok
+24-29,M,G,mcm_dp+rod_dp,0.0023,OK,19938,mcm=167132 drum=44882,
+24-29,M,H1,sat_backtracking,0.00047,OK,13,satisfiable,verified
+24-29,M,H2,subset_backtracking,2e-05,OK,35,selected=6,verified
+24-29,M,H3,tour_nn_2opt,0.00017,OK,198,length=4064 planted=4368 exact=False,
+24-29,M,H4,vertex_cover_search,8e-05,OK,15,cover=4 k=4,
+24-29,M,I,closest_dc+karatsuba,0.01162,OK,58626,d2=2952 product_digits=1000,product_ok
+24-30,M,A,knapsack_dp,0.00335,OK,33279,value=3177 weight=339 greedy=3177,
+24-30,M,B,dijkstra,1e-05,OK,5,cost=54 bfs_route_cost=54 reach=42,
+24-30,M,F,kruskal,5e-05,OK,283,cost=1672 prim=1672,agree
+24-30,M,C,eft_greedy+value_dp,9e-05,OK,674,count=14 value=939,
+24-30,M,D,heap_queue,0.00177,OK,23060,released=651,
+24-30,M,E,kmp+edit+huffman,0.00226,OK,33342,patterns_match=True edit=1 huffman_bits=22688,counts_ok
+24-30,M,G,mcm_dp+rod_dp,0.00507,OK,13281,mcm=746412 drum=20186,
+24-30,M,H1,sat_backtracking,0.00151,OK,25,satisfiable,verified
+24-30,M,H2,subset_backtracking,9e-05,OK,283,selected=6,verified
+24-30,M,H3,tour_nn_2opt,0.00014,OK,156,length=3970 planted=4648 exact=False,
+24-30,M,H4,vertex_cover_search,0.00011,OK,36,cover=7 k=7,
+24-30,M,I,closest_dc+karatsuba,0.00835,OK,40785,d2=4049 product_digits=808,product_ok
+24-31,M,A,knapsack_dp,0.00529,OK,54892,value=4222 weight=542 greedy=4222,
+24-31,M,B,dijkstra,3e-05,OK,43,cost=57 bfs_route_cost=57 reach=145,
+24-31,M,F,kruskal,0.00015,OK,902,cost=5904 prim=5904,agree
+24-31,M,C,eft_greedy+value_dp,0.0003,OK,2742,count=33 value=2113,
+24-31,M,D,heap_queue,0.00089,OK,11470,released=383,
+24-31,M,E,kmp+edit+huffman,0.00385,OK,52150,patterns_match=True edit=1 huffman_bits=31162,counts_ok
+24-31,M,G,mcm_dp+rod_dp,0.00251,OK,12145,mcm=1139400 drum=21300,
+24-31,M,H1,sat_backtracking,0.00079,OK,17,satisfiable,verified
+24-31,M,H2,subset_backtracking,4e-05,OK,41,selected=8,verified
+24-31,M,H3,tour_nn_2opt,7e-05,OK,55,length=3678 planted=3678 exact=False,
+24-31,M,H4,vertex_cover_search,0.00021,OK,55,cover=9 k=11,
+24-31,M,I,closest_dc+karatsuba,0.00878,OK,42591,d2=97 product_digits=824,product_ok
+24-32,M,A,knapsack_dp,0.00291,OK,26695,value=3066 weight=247 greedy=3066,
+24-32,M,B,dijkstra,2e-05,OK,15,cost=41 bfs_route_cost=41 reach=113,
+24-32,M,F,kruskal,0.00015,OK,853,cost=4226 prim=4226,agree
+24-32,M,C,eft_greedy+value_dp,0.00025,OK,1605,count=2 value=103,
+24-32,M,D,heap_queue,0.0014,OK,18107,released=537,
+24-32,M,E,kmp+edit+huffman,0.00293,OK,41568,patterns_match=True edit=1 huffman_bits=26946,counts_ok
+24-32,M,G,mcm_dp+rod_dp,0.00064,OK,1554,mcm=121936 drum=17808,
+24-32,M,H1,sat_backtracking,0.00083,OK,17,satisfiable,verified
+24-32,M,H2,subset_backtracking,6e-05,OK,166,selected=7,verified
+24-32,M,H3,tour_branch_bound,0.14619,OK,114964,length=3834 planted=4454 exact=True,
+24-32,M,H4,vertex_cover_search,9e-05,OK,21,cover=5 k=5,
+24-32,M,I,closest_dc+karatsuba,0.00936,OK,49967,d2=20725 product_digits=896,product_ok
+24-33,M,A,knapsack_dp,0.00796,OK,84983,value=5347 weight=445 greedy=5344,
+24-33,M,B,dijkstra,1e-05,OK,5,cost=66 bfs_route_cost=66 reach=124,
+24-33,M,F,kruskal,0.0002,OK,1268,cost=3308 prim=3308,agree
+24-33,M,C,eft_greedy+value_dp,0.00029,OK,2641,count=31 value=1868,
+24-33,M,D,heap_queue,0.00278,OK,38337,released=988,
+24-33,M,E,kmp+edit+huffman,0.00375,OK,41934,patterns_match=True edit=1 huffman_bits=20901,counts_ok
+24-33,M,G,mcm_dp+rod_dp,0.00439,OK,2734,mcm=467511 drum=7406,
+24-33,M,H1,sat_backtracking,0.0004,OK,12,satisfiable,verified
+24-33,M,H2,subset_backtracking,0.0004,OK,1327,selected=8,verified
+24-33,M,H3,tour_nn_2opt,0.00011,OK,110,length=4382 planted=5322 exact=False,
+24-33,M,H4,vertex_cover_search,0.00028,OK,78,cover=11 k=13,
+24-33,M,I,closest_dc+karatsuba,0.01161,OK,59019,d2=8749 product_digits=1000,product_ok
+24-34,M,A,knapsack_dp,0.00197,OK,19144,value=2399 weight=287 greedy=2389,
+24-34,M,B,dijkstra,2e-05,OK,5,cost=30 bfs_route_cost=30 reach=127,
+24-34,M,F,kruskal,0.00011,OK,710,cost=5932 prim=5932,agree
+24-34,M,C,eft_greedy+value_dp,0.00032,OK,2877,count=28 value=1996,
+24-34,M,D,heap_queue,0.00122,OK,16871,released=501,
+24-34,M,E,kmp+edit+huffman,0.00579,OK,80440,patterns_match=True edit=1 huffman_bits=47232,counts_ok
+24-34,M,G,mcm_dp+rod_dp,0.0025,OK,16279,mcm=908243 drum=48576,
+24-34,M,H1,sat_backtracking,0.00136,OK,26,satisfiable,verified
+24-34,M,H2,subset_backtracking,8e-05,OK,238,selected=9,verified
+24-34,M,H3,tour_branch_bound,0.53614,OK,423798,length=3890 planted=4776 exact=True,
+24-34,M,H4,vertex_cover_search,8e-05,OK,21,cover=5 k=6,
+24-34,M,I,closest_dc+karatsuba,0.00519,OK,19516,d2=2842 product_digits=551,product_ok
+24-35,M,A,knapsack_dp,0.00435,OK,44947,value=3908 weight=421 greedy=3898,
+24-35,M,B,dijkstra,1e-05,OK,5,cost=17 bfs_route_cost=17 reach=104,
+24-35,M,F,kruskal,0.00012,OK,824,cost=3563 prim=3563,agree
+24-35,M,C,eft_greedy+value_dp,0.00031,OK,2610,count=29 value=1803,
+24-35,M,D,heap_queue,0.0005,OK,6369,released=235,
+24-35,M,E,kmp+edit+huffman,0.00496,OK,59138,patterns_match=True edit=1 huffman_bits=31155,counts_ok
+24-35,M,G,mcm_dp+rod_dp,0.0025,OK,18550,mcm=240423 drum=49896,
+24-35,M,H1,sat_backtracking,0.00053,OK,11,satisfiable,verified
+24-35,M,H2,subset_backtracking,0.00012,OK,405,selected=11,verified
+24-35,M,H3,tour_nn_2opt,0.00012,OK,132,length=3632 planted=3920 exact=False,
+24-35,M,H4,vertex_cover_search,8e-05,OK,21,cover=5 k=5,
+24-35,M,I,closest_dc+karatsuba,0.00916,OK,47496,d2=629 product_digits=872,product_ok
+24-36,M,A,knapsack_dp,0.00436,OK,43330,value=3713 weight=318 greedy=3701,
+24-36,M,B,dijkstra,1e-05,OK,5,cost=32 bfs_route_cost=32 reach=48,
+24-36,M,F,kruskal,5e-05,OK,328,cost=2023 prim=2023,agree
+24-36,M,C,eft_greedy+value_dp,0.0001,OK,878,count=21 value=1154,
+24-36,M,D,heap_queue,0.00219,OK,17622,released=525,
+24-36,M,E,kmp+edit+huffman,0.00289,OK,42559,patterns_match=True edit=1 huffman_bits=29054,counts_ok
+24-36,M,G,mcm_dp+rod_dp,0.00259,OK,4484,mcm=230840 drum=12792,
+24-36,M,H1,sat_backtracking,0.0015,OK,22,satisfiable,verified
+24-36,M,H2,subset_backtracking,6e-05,OK,116,selected=5,verified
+24-36,M,H3,tour_nn_2opt,0.00011,OK,110,length=3524 planted=3892 exact=False,
+24-36,M,H4,vertex_cover_search,0.00038,OK,66,cover=10 k=12,
+24-36,M,I,closest_dc+karatsuba,0.01185,OK,59600,d2=4628 product_digits=1000,product_ok
+24-37,M,A,knapsack_dp,0.00174,OK,16696,value=2314 weight=254 greedy=2314,
+24-37,M,B,dijkstra,1e-05,OK,5,cost=64 bfs_route_cost=64 reach=77,
+24-37,M,F,kruskal,6e-05,OK,454,cost=3133 prim=3133,agree
+24-37,M,C,eft_greedy+value_dp,0.00031,OK,2648,count=32 value=1914,
+24-37,M,D,heap_queue,0.00113,OK,13799,released=442,
+24-37,M,E,kmp+edit+huffman,0.00525,OK,69815,patterns_match=True edit=1 huffman_bits=38991,counts_ok
+24-37,M,G,mcm_dp+rod_dp,0.00156,OK,2610,mcm=230752 drum=8340,
+24-37,M,H1,sat_backtracking,0.00088,OK,19,satisfiable,verified
+24-37,M,H2,subset_backtracking,2e-05,OK,26,selected=7,verified
+24-37,M,H3,tour_nn_2opt,0.00011,OK,110,length=3634 planted=4374 exact=False,
+24-37,M,H4,vertex_cover_search,7e-05,OK,21,cover=5 k=6,
+24-37,M,I,closest_dc+karatsuba,0.005,OK,18686,d2=2818 product_digits=544,product_ok
+24-38,M,A,knapsack_dp,0.00343,OK,33594,value=2989 weight=280 greedy=2980,
+24-38,M,B,dijkstra,2e-05,OK,31,cost=32 bfs_route_cost=32 reach=54,
+24-38,M,F,kruskal,6e-05,OK,410,cost=2091 prim=2091,agree
+24-38,M,C,eft_greedy+value_dp,0.00013,OK,1170,count=2 value=176,
+24-38,M,D,heap_queue,0.00272,OK,37188,released=963,
+24-38,M,E,kmp+edit+huffman,0.00404,OK,60797,patterns_match=True edit=1 huffman_bits=43196,counts_ok
+24-38,M,G,mcm_dp+rod_dp,0.00028,OK,2011,mcm=453051 drum=13603,
+24-38,M,H1,sat_backtracking,0.00161,OK,21,satisfiable,verified
+24-38,M,H2,subset_backtracking,0.00016,OK,493,selected=9,verified
+24-38,M,H3,tour_nn_2opt,0.00024,OK,315,length=4094 planted=4650 exact=False,
+24-38,M,H4,vertex_cover_search,0.00012,OK,28,cover=6 k=6,
+24-38,M,I,closest_dc+karatsuba,0.01099,OK,59409,d2=520 product_digits=992,product_ok
+24-39,M,A,knapsack_dp,0.01041,OK,113344,value=6322 weight=578 greedy=6307,
+24-39,M,B,dijkstra,1e-05,OK,7,cost=29 bfs_route_cost=29 reach=63,
+24-39,M,F,kruskal,9e-05,OK,628,cost=1763 prim=1763,agree
+24-39,M,C,eft_greedy+value_dp,0.0003,OK,2596,count=30 value=1899,
+24-39,M,D,heap_queue,0.00135,OK,17085,released=512,
+24-39,M,E,kmp+edit+huffman,0.00264,OK,36470,patterns_match=True edit=1 huffman_bits=22370,counts_ok
+24-39,M,G,mcm_dp+rod_dp,0.00349,OK,8112,mcm=692815 drum=17632,
+24-39,M,H1,sat_backtracking,0.00086,OK,17,satisfiable,verified
+24-39,M,H2,subset_backtracking,0.0002,OK,686,selected=8,verified
+24-39,M,H3,tour_nn_2opt,0.00014,OK,156,length=3678 planted=3916 exact=False,
+24-39,M,H4,vertex_cover_search,9e-05,OK,21,cover=5 k=5,
+24-39,M,I,closest_dc+karatsuba,0.0113,OK,59083,d2=1125 product_digits=1000,product_ok
+24-40,L,A,knapsack_dp,0.27941,OK,2383159,value=27944 weight=3365 greedy=27936,
+24-40,L,B,dijkstra,2e-05,OK,5,cost=35 bfs_route_cost=35 reach=659,
+24-40,L,F,kruskal,0.00098,OK,3598,cost=31497 prim=31497,agree
+24-40,L,C,eft_greedy+value_dp,0.00495,OK,21585,count=71 value=4739,
+24-40,L,D,heap_queue,0.01499,OK,116892,released=2524,
+24-40,L,E,kmp+edit+huffman,0.08612,OK,668815,patterns_match=True edit=1 huffman_bits=417123,counts_ok
+24-40,L,G,mcm_dp+rod_dp,0.55221,OK,1900087,mcm=1365360 drum=385516,
+24-40,L,H1,sat_backtracking,0.00059,OK,14,satisfiable,verified
+24-40,L,H2,subset_backtracking,8e-05,OK,161,selected=12,verified
+24-40,L,H3,tour_nn_2opt,0.07343,OK,127125,length=15204 planted=18244 exact=False,
+24-40,L,H4,vertex_cover_search,0.00248,OK,78,cover=11 k=11,
+24-40,L,I,closest_dc+karatsuba,0.01197,OK,60728,d2=16 product_digits=999,product_ok
+24-41,L,A,knapsack_dp,0.36151,OK,4231706,value=38671 weight=3607 greedy=38659,
+24-41,L,B,dijkstra,2e-05,OK,13,cost=37 bfs_route_cost=37 reach=1599,
+24-41,L,F,kruskal,0.0022,OK,13782,cost=61079 prim=61079,agree
+24-41,L,C,eft_greedy+value_dp,0.00232,OK,16953,count=68 value=4493,
+24-41,L,D,heap_queue,0.01456,OK,202156,released=4013,
+24-41,L,E,kmp+edit+huffman,0.09778,OK,1001166,patterns_match=True edit=1 huffman_bits=447270,counts_ok
+24-41,L,G,mcm_dp+rod_dp,0.31178,OK,206605,mcm=1351584 drum=206712,
+24-41,L,H1,sat_backtracking,0.00073,OK,12,satisfiable,verified
+24-41,L,H2,subset_backtracking,7e-05,OK,125,selected=17,verified
+24-41,L,H3,tour_nn_2opt,0.30876,OK,511890,length=21126 planted=23902 exact=False,
+24-41,L,H4,vertex_cover_search,0.24904,OK,4656,cover=95 k=110,
+24-41,L,I,closest_dc+karatsuba,0.0214,OK,62940,d2=1 product_digits=1000,product_ok
+24-42,L,A,knapsack_dp,0.6424,OK,5071970,value=42550 weight=3928 greedy=42539,
+24-42,L,B,dijkstra,2e-05,OK,7,cost=27 bfs_route_cost=27 reach=1103,
+24-42,L,F,kruskal,0.0014,OK,8417,cost=43885 prim=43885,agree
+24-42,L,C,eft_greedy+value_dp,0.00169,OK,13542,count=58 value=3922,
+24-42,L,D,heap_queue,0.00925,OK,131932,released=2797,
+24-42,L,E,kmp+edit+huffman,0.15255,OK,1370150,patterns_match=True edit=1 huffman_bits=444733,counts_ok
+24-42,L,G,mcm_dp+rod_dp,0.23583,OK,1254061,mcm=891586 drum=506506,
+24-42,L,H1,sat_backtracking,0.00115,OK,16,satisfiable,verified
+24-42,L,H2,subset_backtracking,7e-05,OK,95,selected=19,verified
+24-42,L,H3,tour_nn_2opt,0.09871,OK,164164,length=18028 planted=19716 exact=False,
+24-42,L,H4,vertex_cover_search,0.16447,OK,4656,cover=95 k=120,
+24-42,L,I,closest_dc+karatsuba,0.01205,OK,61349,d2=5 product_digits=1000,product_ok
+24-43,L,A,knapsack_dp,0.27986,OK,3222092,value=34144 weight=3273 greedy=34138,
+24-43,L,B,dijkstra,2e-05,OK,7,cost=21 bfs_route_cost=21 reach=505,
+24-43,L,F,kruskal,0.00063,OK,3247,cost=19886 prim=19886,agree
+24-43,L,C,eft_greedy+value_dp,0.0019,OK,13042,count=56 value=3553,
+24-43,L,D,heap_queue,0.0135,OK,163652,released=3485,
+24-43,L,E,kmp+edit+huffman,0.10159,OK,717330,patterns_match=True edit=1 huffman_bits=109288,counts_ok
+24-43,L,G,mcm_dp+rod_dp,0.10081,OK,249382,mcm=1145115 drum=331680,
+24-43,L,H1,sat_backtracking,0.00119,OK,14,satisfiable,verified
+24-43,L,H2,subset_backtracking,8e-05,OK,104,selected=10,verified
+24-43,L,H3,tour_nn_2opt,0.22887,OK,206640,length=17690 planted=20076 exact=False,
+24-43,L,H4,vertex_cover_search,0.00341,OK,153,cover=16 k=16,
+24-43,L,I,closest_dc+karatsuba,0.02079,OK,61411,d2=4 product_digits=1000,product_ok
+24-44,L,A,knapsack_dp,0.10788,OK,998909,value=18152 weight=1522 greedy=18152,
+24-44,L,B,dijkstra,2e-05,OK,5,cost=25 bfs_route_cost=25 reach=971,
+24-44,L,F,kruskal,0.0014,OK,8282,cost=34929 prim=34929,agree
+24-44,L,C,eft_greedy+value_dp,0.00281,OK,30779,count=2 value=100,
+24-44,L,D,heap_queue,0.01625,OK,220829,released=4314,
+24-44,L,E,kmp+edit+huffman,0.07175,OK,619206,patterns_match=True edit=1 huffman_bits=149649,counts_ok
+24-44,L,G,mcm_dp+rod_dp,0.07361,OK,517131,mcm=553678 drum=283080,
+24-44,L,H1,sat_backtracking,0.0016,OK,18,satisfiable,verified
+24-44,L,H2,subset_backtracking,0.00011,OK,287,selected=12,verified
+24-44,L,H3,tour_nn_2opt,0.11726,OK,203580,length=16360 planted=18718 exact=False,
+24-44,L,H4,vertex_cover_search,0.04118,OK,703,cover=36 k=36,
+24-44,L,I,closest_dc+karatsuba,0.0142,OK,60915,d2=5 product_digits=1000,product_ok
+24-45,L,A,knapsack_dp,0.54281,OK,5348862,value=42468 weight=3794 greedy=42468,
+24-45,L,B,dijkstra,2e-05,OK,15,cost=15 bfs_route_cost=15 reach=1205,
+24-45,L,F,kruskal,0.00247,OK,13757,cost=36656 prim=36656,agree
+24-45,L,C,eft_greedy+value_dp,0.00243,OK,19982,count=65 value=4041,
+24-45,L,D,heap_queue,0.01472,OK,196886,released=3918,
+24-45,L,E,kmp+edit+huffman,0.02955,OK,410670,patterns_match=True edit=1 huffman_bits=264582,counts_ok
+24-45,L,G,mcm_dp+rod_dp,0.31956,OK,456241,mcm=1279183 drum=395900,
+24-45,L,H1,sat_backtracking,0.00059,OK,11,satisfiable,verified
+24-45,L,H2,subset_backtracking,0.0001,OK,157,selected=17,verified
+24-45,L,H3,tour_nn_2opt,0.10532,OK,172284,length=16946 planted=19094 exact=False,
+24-45,L,H4,vertex_cover_search,0.147,OK,3570,cover=83 k=95,
+24-45,L,I,closest_dc+karatsuba,0.01293,OK,61317,d2=4 product_digits=1000,product_ok
+24-46,X,A,knapsack_dp,1.81942,OK,15742762,value=58801 weight=6820 greedy=58801,
+24-46,X,B,dijkstra,2e-05,OK,5,cost=27 bfs_route_cost=27 reach=1451,
+24-46,X,F,kruskal,0.00191,OK,7948,cost=71968 prim=71968,agree
+24-46,X,C,eft_greedy+value_dp,0.00547,OK,26709,count=74 value=4585,
+24-46,X,D,heap_queue,0.01155,OK,96726,released=2130,
+24-46,X,E,kmp+edit+huffman,0.26137,OK,1610044,patterns_match=True edit=1 huffman_bits=528303,counts_ok
+24-46,X,G,mcm_dp+rod_dp,0.66586,OK,1968930,mcm=1198740 drum=642220,
+24-46,X,H1,sat_backtracking,0.00212,OK,27,satisfiable,verified
+24-46,X,H2,subset_backtracking,0.0002,OK,277,selected=14,verified
+24-46,X,H3,tour_nn_2opt,0.58244,OK,613800,length=22688 planted=26880 exact=False,
+24-46,X,H4,vertex_cover_search,0.06101,OK,1176,cover=47 k=48,
+24-46,X,I,closest_dc+karatsuba,0.01314,OK,61791,d2=2 product_digits=999,product_ok
+24-47,X,A,knapsack_dp,6e-05,OK,155,value=180 weight=20 greedy=100,
+24-47,X,B,dijkstra,2e-05,OK,5,cost=55 bfs_route_cost=55 reach=738,
+24-47,X,F,kruskal,0.00117,OK,6119,cost=27539 prim=27539,agree
+24-47,X,C,eft_greedy+value_dp,0.00273,OK,21381,count=68 value=4323,
+24-47,X,D,heap_queue,0.01638,OK,199457,released=3958,
+24-47,X,E,kmp+edit+huffman,0.11103,OK,1024741,patterns_match=True edit=1 huffman_bits=397300,counts_ok
+24-47,X,G,mcm_dp+rod_dp,0.61422,OK,969187,mcm=1413590 drum=307896,
+24-47,X,H1,sat_backtracking,0.00055,OK,12,satisfiable,verified
+24-47,X,H2,subset_backtracking,0.0001,OK,79,selected=15,verified
+24-47,X,H3,tour_nn_2opt,0.36318,OK,454755,length=21042 planted=23900 exact=False,
+24-47,X,H4,vertex_cover_search,0.03958,OK,1275,cover=49 k=54,
+24-47,X,I,closest_dc+karatsuba,0.00165,OK,4803,d2=1 product_digits=103,product_ok
+24-48,X,A,knapsack_dp,0.14076,OK,1316981,value=21194 weight=2252 greedy=21193,
+24-48,X,B,dijkstra,3e-05,OK,7,cost=1 bfs_route_cost=1 reach=2441,
+24-48,X,F,kruskal,0.00181,OK,11368,cost=122711 prim=122711,agree
+24-48,X,C,eft_greedy+value_dp,0.00361,OK,29004,count=74 value=5029,
+24-48,X,D,heap_queue,0.00928,OK,129291,released=2763,
+24-48,X,E,kmp+edit+huffman,0.09081,OK,773248,patterns_match=True edit=1 huffman_bits=181382,counts_ok
+24-48,X,G,mcm_dp+rod_dp,0.60664,OK,1692621,mcm=1447530 drum=711620,
+24-48,X,H1,sat_backtracking,0.00119,OK,24,satisfiable,verified
+24-48,X,H2,subset_backtracking,9e-05,OK,123,selected=16,verified
+24-48,X,H3,tour_nn_2opt,0.1883,OK,261364,length=19588 planted=22810 exact=False,
+24-48,X,H4,vertex_cover_search,0.01161,OK,528,cover=31 k=34,
+24-48,X,I,closest_dc+karatsuba,0.02074,OK,61748,d2=10 product_digits=1000,product_ok
+24-49,X,A,knapsack_dp,0.92466,OK,8244218,value=54354 weight=6316 greedy=54353,
+24-49,X,B,dijkstra,2e-05,OK,5,cost=59 bfs_route_cost=59 reach=806,
+24-49,X,F,kruskal,0.00093,OK,5243,cost=35588 prim=35588,agree
+24-49,X,C,eft_greedy+value_dp,0.00457,OK,35946,count=80 value=5257,
+24-49,X,D,heap_queue,0.01659,OK,201641,released=4146,
+24-49,X,E,kmp+edit+huffman,0.16918,OK,1206640,patterns_match=True edit=1 huffman_bits=50244,counts_ok
+24-49,X,G,mcm_dp+rod_dp,0.50279,OK,1865695,mcm=1175936 drum=894305,
+24-49,X,H1,sat_backtracking,0.00087,OK,19,satisfiable,verified
+24-49,X,H2,subset_backtracking,8e-05,OK,125,selected=22,verified
+24-49,X,H3,tour_nn_2opt,0.09276,OK,154012,length=16686 planted=19856 exact=False,
+24-49,X,H4,vertex_cover_search,0.06724,OK,2485,cover=69 k=94,
+24-49,X,I,closest_dc+karatsuba,0.01233,OK,60982,d2=8 product_digits=1000,product_ok
