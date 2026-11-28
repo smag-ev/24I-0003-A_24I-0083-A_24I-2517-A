@@ -1,0 +1,7 @@
+============================= 72 passed in 14.76s ==============================
+tests/test_faults.py::test_mutant_is_detected[check_touching-mut_boundary_windows] PASSED [ 22%]
+tests/test_faults.py::test_mutant_is_detected[check_tie-mut_tie_rule] PASSED [ 23%]
+tests/test_faults.py::test_mutant_is_detected[check_knapsack-mut_capacity] PASSED [ 25%]
+tests/test_faults.py::test_mutant_is_detected[check_route-mut_penalty_source] PASSED [ 26%]
+tests/test_faults.py::test_mutant_is_detected[check_validation-mut_no_validation] PASSED [ 27%]
+tests/test_faults.py::test_mutant_is_detected[check_search-mut_search_nonoverlap] PASSED [ 29%]
