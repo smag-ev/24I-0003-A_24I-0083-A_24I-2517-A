@@ -1,0 +1,36 @@
+=== Campaign on case 24-43 (tier L, 987 crates, 505 locations) ===
+Day 1 Normal             blocked=0    dest=1     reachable=505
+  route cost 21 (1 roads) | load value 34144 weight 3273 (496 crates)
+  cable cost 19886 | windows 52 (best value 3359) | alarms 3485, mean wait 581.33, priority>=8 wait 155.78
+  checks: route_valid=True, load_within_capacity=True, cable_connects_reachable=True, windows_compatible=True, each_alarm_released_once=True
+  baseline gap: route +0, load -6, windows -44, p8+ wait +420.08
+Day 2 Storm              blocked=1    dest=2     reachable=505
+  route cost 48 (2 roads) | load value 50036 weight 3273 (482 crates)
+  cable cost 19908 | windows 54 (best value 3287) | alarms 3486, mean wait 582.17, priority>=8 wait 156.72
+  checks: route_valid=True, load_within_capacity=True, cable_connects_reachable=True, windows_compatible=True, each_alarm_released_once=True
+  baseline gap: route +0, load -0, windows -46, p8+ wait +419.92
+Day 3 Food shortage      blocked=1    dest=3     reachable=505
+  route cost 42 (3 roads) | load value 37635 weight 3273 (496 crates)
+  cable cost 19958 | windows 48 (best value 2932) | alarms 3485, mean wait 581.33, priority>=8 wait 155.78
+  checks: route_valid=True, load_within_capacity=True, cable_connects_reachable=True, windows_compatible=True, each_alarm_released_once=True
+  baseline gap: route +0, load -1, windows -38, p8+ wait +420.08
+Day 4 Dangerous area     blocked=1    dest=1     reachable=504
+  route cost 25 (1 roads) | load value 34144 weight 3273 (496 crates)
+  cable cost 19854 | windows 49 (best value 2991) | alarms 3485, mean wait 581.33, priority>=8 wait 155.78
+  checks: route_valid=True, load_within_capacity=True, cable_connects_reachable=True, windows_compatible=True, each_alarm_released_once=True
+  baseline gap: route +0, load -6, windows -36, p8+ wait +420.08
+Day 5 Medical emergency  blocked=1    dest=2     reachable=505
+  route cost 34 (2 roads) | load value 68734 weight 3273 (454 crates)
+  cable cost 19940 | windows 49 (best value 3159) | alarms 3486, mean wait 582.17, priority>=8 wait 156.72
+  checks: route_valid=True, load_within_capacity=True, cable_connects_reachable=True, windows_compatible=True, each_alarm_released_once=True
+  baseline gap: route +0, load -8, windows -38, p8+ wait +419.92
+Day 6 Flood              blocked=5    dest=3     reachable=504
+  route cost 42 (3 roads) | load value 34144 weight 3273 (496 crates)
+  cable cost 20053 | windows 52 (best value 3359) | alarms 3485, mean wait 581.33, priority>=8 wait 155.78
+  checks: route_valid=True, load_within_capacity=True, cable_connects_reachable=True, windows_compatible=True, each_alarm_released_once=True
+  baseline gap: route +0, load -6, windows -44, p8+ wait +420.08
+Day 7 Evacuation         blocked=5    dest=1     reachable=504
+  route cost 21 (1 roads)
+  cable cost 20053 | windows 54 (best value 3287) | alarms 3485, mean wait 581.33, priority>=8 wait 155.78
+  checks: route_valid=True, cable_connects_reachable=True, windows_compatible=True, each_alarm_released_once=True
+  baseline gap: route +0, windows -46, p8+ wait +420.08
