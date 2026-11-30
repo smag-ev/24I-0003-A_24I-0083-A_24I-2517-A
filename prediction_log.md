@@ -4,12 +4,12 @@ Each entry follows the same order: the experiment, the expected winner, a numeri
 
 | Round | Modules | Predictions written | Experiments run |
 |---|---|---|---|
-| 1 | A, C, D | 2026-11-27, 15:30 PKT | 2026-11-27, after 15:35 PKT |
-| 2 | B, F | 2026-11-27, 15:30 PKT | 2026-11-27, after 15:35 PKT |
-| 3 | E, I | 2026-11-27, 15:30 PKT | 2026-11-27, after 15:35 PKT |
-| 4 | G, H | 2026-11-27, 15:30 PKT | 2026-11-27, after 15:35 PKT |
+| 1 | A, C, D | 2026-11-27, 15:30 PKT | 2026-11-30 (final run) |
+| 2 | B, F | 2026-11-27, 15:30 PKT | 2026-11-30 (final run) |
+| 3 | E, I | 2026-11-27, 15:30 PKT | 2026-11-30 (final run) |
+| 4 | G, H | 2026-11-27, 15:30 PKT | 2026-11-30 (final run) |
 
-Post-run notes were written on 2026-11-27 after the final run (results of 16:14 PKT). Measurement: median of 5 runs after one discarded warm-up, single thread, 2 vCPU container, CPython 3. A change made after the first complete run: experiment B2_full was added (see P7) and all four rounds were run again; the Result column uses the final run. Timings vary by a few percent between runs, so verdicts near a tolerance edge are marked as such in the post-mortem. Operation counts are deterministic.
+The predictions were written on 2026-11-27 for the 50-case Iteration 1 dataset. After the master release arrived, the experiments were run again on the group's own computer (Windows, Intel Core i7-9750H, 32 GB RAM, CPython 3, single thread, no per-run time limit) with inputs pooled from master_release_v1; the predictions were not changed, and the Result column and verdicts below use this final run. Measurement: median of 5 runs after one discarded warm-up. Earlier, after the first complete run on the 50-case dataset, experiment B2_full was added (see P7). Timings vary by a few percent between runs, so verdicts near a tolerance edge are marked as such in the post-mortem. Operation counts are deterministic.
 
 ---
 
@@ -23,11 +23,11 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
 | Exhaustive operations = 2^n exactly (tolerance 0) | 1,048,576 at n=20 and 4,194,304 at n=22 | HIT |
-| Exhaustive time at n=20: 2 s (1 to 4 s) | 0.29 s | MISS |
-| Exhaustive time at n=22: 8 s (4 to 14 s), no DNF | 0.96 s, no DNF | MISS |
-| knapsack_dp beats exhaustive from n=14 | DP is faster at every size (0.11 ms vs 5.6 ms at n=14) | HIT |
+| Exhaustive time at n=20: 2 s (1 to 4 s) | 0.41 s | MISS |
+| Exhaustive time at n=22: 8 s (4 to 14 s), no DNF | 1.61 s, no DNF | MISS |
+| knapsack_dp beats exhaustive from n=14 | DP is faster at every size (0.08 ms vs 6.2 ms at n=14) | HIT |
 
-- **What was wrong and why:** Operation counts are exact, but the cost per leaf was about 0.2 microseconds, five to ten times below the assumed constant. Constants of CPython recursion were guessed rather than measured on a small run first.
+- **What was wrong and why:** Operation counts are exact, but the cost per leaf was about 0.4 microseconds, three to five times below the assumed constant. Constants of CPython recursion were guessed rather than measured on a small run first.
 
 ### P2. A2_scale: knapsack_dp vs greedy_ratio, n = 100..1600, W = total weight / 4
 
@@ -36,10 +36,10 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
-| DP time slope 2.0 (±0.25) | 1.92 | HIT |
-| Greedy time slope 1.1 (±0.2) | 1.21 | HIT |
-| Greedy value / DP value at n=1600 >= 0.99 | 48,290 / 48,291 = 0.99998 | HIT |
-| DP median time at n=1600: 3 s (1 to 8 s) | 0.84 s | MISS |
+| DP time slope 2.0 (±0.25) | 1.97 | HIT |
+| Greedy time slope 1.1 (±0.2) | 1.02 | HIT |
+| Greedy value / DP value at n=1600 >= 0.99 | 47,828 / 47,828 = 1.0 | HIT |
+| DP median time at n=1600: 3 s (1 to 8 s) | 0.82 s | MISS |
 
 - **What was wrong and why:** The shape was right and the constant was wrong: the DP row update is a list comprehension, which is faster than the per-cell loop assumed.
 
@@ -50,10 +50,10 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
-| eft_greedy wins at every size | Yes (36 vs 22 'operations' are different units; time 0.006 ms vs 0.14 ms at n=18) | HIT |
-| Exhaustive time growth base 1.3 to 2.0 per window | 1.14 | MISS |
+| eft_greedy wins at every size | Yes (below 0.01 ms vs 48 ms for the exhaustive search at n=18) | HIT |
+| Exhaustive time growth base 1.3 to 2.0 per window | 1.65 | HIT |
 
-- **What was wrong and why:** Pooled windows overlap heavily, so incompatible branches are cut early and the tree is much smaller than assumed.
+- **What was wrong and why:** No post-mortem needed (exhaustive search grows by a factor of 1.65 per window).
 
 ### P4. C2_scale: eft_greedy, earliest_start, weighted_dp, n = 250..4000
 
@@ -62,11 +62,11 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
-| Time slope 1.1 (±0.2) for eft_greedy and weighted_dp | 1.23 and 1.23 | HIT |
-| earliest_start picks 10 to 40 percent fewer windows at n=4000 | 160 vs 478 windows, 67 percent fewer | MISS |
-| weighted_dp is 3 to 8 times slower than eft_greedy | 7.6 times | HIT |
+| Time slope 1.1 (±0.2) for eft_greedy and weighted_dp | 1.01 and 1.11 | HIT |
+| earliest_start picks 10 to 40 percent fewer windows at n=4000 | 365 vs 608 windows, 40 percent fewer | HIT |
+| weighted_dp is 3 to 8 times slower than eft_greedy | 6.9 times | HIT |
 
-- **What was wrong and why:** The loss of the earliest-start rule was underestimated: one long early window blocks many short ones, and pooled windows contain many long windows.
+- **What was wrong and why:** The loss (40.0 percent) sits exactly at the upper edge of the tolerance: one long early window blocks many short ones.
 
 ### P5. D1_stream: heap_queue vs insertion_list on the pooled alarm stream
 
@@ -75,9 +75,9 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
-| Time ratio insertion/heap at n=4000 between 0.3 and 1.2 | 4.05 | MISS |
+| Time ratio insertion/heap at n=4000 between 0.3 and 1.2 | 5.47 | MISS |
 
-- **What was wrong and why:** The arrival rate of tiers M and L is 1.2 to 1.8 per tick (stated in the Iteration 1 approach note), so the backlog grows and the list becomes quadratic (slope 1.87). The data description was not checked before predicting.
+- **What was wrong and why:** The arrival rate of tiers M and L is 1.2 to 1.8 per tick (stated in the Iteration 1 approach note), so the backlog grows and the list becomes quadratic (slope 1.89). The data description was not checked before predicting.
 
 ### P6. D2_burst: heap_queue vs insertion_list, all alarms at tick 0, n = 250..4000
 
@@ -86,12 +86,12 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
-| Heap operations at n=4000: 250,000 (150,000 to 450,000) | 179,099 | HIT |
-| Insertion operations at n=4000: 8 million (4 to 12 million) | 7,571,494 | HIT |
-| Operation slopes: heap 1.15 (±0.1), insertion 2.0 (±0.1) | 1.16 and 1.97 | HIT |
-| Time ratio insertion/heap at n=4000: 5 (2 to 12) | 37.5 | MISS |
+| Heap operations at n=4000: 250,000 (150,000 to 450,000) | 179,701 | HIT |
+| Insertion operations at n=4000: 8 million (4 to 12 million) | 8,413,640 | HIT |
+| Operation slopes: heap 1.15 (±0.1), insertion 2.0 (±0.1) | 1.16 and 2.02 | HIT |
+| Time ratio insertion/heap at n=4000: 5 (2 to 12) | 37.1 | MISS |
 
-- **What was wrong and why:** The Python heap was assumed to have a much larger constant than the simple insertion loop. In fact one insertion step (compare and shift on a long list) cost about as much as a heap step, so the time ratio followed the operation ratio of 42.
+- **What was wrong and why:** The Python heap was assumed to have a much larger constant than the simple insertion loop. In fact one insertion step (compare and shift on a long list) cost about as much as a heap step, so the time ratio followed the operation ratio of 47.
 
 ---
 
@@ -106,11 +106,11 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 |---|---|---|
 | BFS operations at V=4000: 28,000 (±10 percent) | 27,998 | HIT |
 | Dijkstra operations at V=4000: 45,000 (±30 percent) | 23,450 | MISS |
-| BFS time slope 1.0 (±0.15) | 1.20 | MISS |
-| Dijkstra time slope 1.1 (±0.15) | 1.28, R² 0.50 | MISS |
-| Dijkstra/BFS time ratio 3 (1.5 to 6) | 2.5 | HIT |
+| BFS time slope 1.0 (±0.15) | 1.19 | MISS |
+| Dijkstra time slope 1.1 (±0.15) | 1.30, R² 0.48 | MISS |
+| Dijkstra/BFS time ratio 3 (1.5 to 6) | 4.2 | HIT |
 
-- **What was wrong and why:** The run stops at the target, so the work depends on how far the random target lies, not on V (R² 0.50). This was a flaw in the experiment design. Experiment B2_full (no target) was added after the first run: Dijkstra operations 35,944 at V=4000, slope 1.00, R² 0.96. The B1 predictions above are scored as made.
+- **What was wrong and why:** The run stops at the target, so the work depends on how far the random target lies, not on V (R² 0.48). This was a flaw in the experiment design. Experiment B2_full (no target) was added after the first run: Dijkstra operations 35,944 at V=4000, slope 1.00, R² 0.998. The B1 predictions above are scored as made.
 
 ### P8. F1_scale: kruskal vs prim_heap, V = 250..4000
 
@@ -122,9 +122,9 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 | Kruskal faster by 3 times (1.5 to 6) at V=4000 | 3.2 times | HIT |
 | Kruskal operations 40,000 (±40 percent) | 76,434 | MISS |
 | Prim operations 100,000 (±40 percent) | 693,886 | MISS |
-| Time slope 1.1 (±0.15) for both | 1.14 and 1.01 | HIT |
+| Time slope 1.1 (±0.15) for both | Kruskal 1.27, Prim 1.13 | MISS |
 
-- **What was wrong and why:** Operation estimates counted only edges. The defined counts also include find steps and unions (Kruskal) and heap comparisons and moves (Prim), which is about 7 times more for Prim.
+- **What was wrong and why:** Operation estimates counted only edges. The defined counts also include find steps and unions (Kruskal) and heap comparisons and moves (Prim), which is about 7 times more for Prim. Kruskal's time slope exceeds the tolerance by 0.02, which is within the noise of the smallest sizes.
 
 ---
 
@@ -140,10 +140,10 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 | KMP comparisons = 2n (±5 percent) | 96,038 = 2.0008 n | HIT |
 | Naive comparisons about 39n (±10 percent) | 1,918,440 = 39.97 n | HIT |
 | Operation ratio 19.5 (15 to 22) | 20.0 | HIT |
-| Time ratio naive/KMP 8 (4 to 15) | 17.0 | MISS |
-| Time slope 1.0 (±0.05) | KMP 0.94, naive 1.04 | MISS |
+| Time ratio naive/KMP 8 (4 to 15) | 13.9 | HIT |
+| Time slope 1.0 (±0.05) | KMP 1.09, naive 0.99 | MISS |
 
-- **What was wrong and why:** Operation counts were exact. The time ratio was underestimated because the naive inner loop pays a Python index and compare for every character, while KMP's text loop is simple. The KMP slope missed by 0.01 because of timing noise at the smallest size.
+- **What was wrong and why:** Operation counts were exact. The time ratio (13.9) fell inside the tolerance near its upper end: the naive inner loop pays a Python index and compare for every character. The KMP slope of 1.09 is slightly above the band (probably noise at the smallest size, not analysed further).
 
 ### P10. E2_typical: kmp vs naive_search, pooled logs, 12-symbol pattern, n = 5,000..80,000
 
@@ -152,8 +152,8 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
-| Operation counts within 10 percent | 82,060 vs 82,116 | HIT |
-| Naive faster by 1.0 to 1.6 times | KMP faster: 0.0054 s vs 0.0080 s | MISS |
+| Operation counts within 10 percent | 86,952 vs 89,201 (2.6 percent apart) | HIT |
+| Naive faster by 1.0 to 1.6 times | KMP faster: 0.0073 s vs 0.0088 s | MISS |
 
 - **What was wrong and why:** The direction was wrong: the naive loop restarts an inner while loop at every position, which costs more than KMP's single pass even when the comparison counts are equal.
 
@@ -165,10 +165,10 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
 | Operation slope 2.00 (±0.02) | 2.00 | HIT |
-| Time slope 2.0 (±0.15) | 2.22 | MISS |
-| Time at n=800: 0.4 s (0.2 to 0.9 s) | 0.14 s | MISS |
+| Time slope 2.0 (±0.15) | 2.10 | HIT |
+| Time at n=800: 0.4 s (0.2 to 0.9 s) | 0.13 s | MISS |
 
-- **What was wrong and why:** Cells cost less than assumed (0.2 microseconds). The slope above 2 is probably a cache effect of the larger tables (not tested).
+- **What was wrong and why:** Cells cost less than assumed (about 0.2 microseconds each: 640,000 cells in 0.13 s).
 
 ### P12. E4_huffman: n = 5,000..80,000
 
@@ -177,10 +177,10 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
-| Time slope 1.0 (±0.1) | 0.92 | HIT |
-| Encoded length 5.1 bits per symbol (4.5 to 5.5) | 5.30 | HIT |
+| Time slope 1.0 (±0.1) | 0.87 | MISS |
+| Encoded length 5.1 bits per symbol (4.5 to 5.5) | 4.79 | HIT |
 
-- **What was wrong and why:** No post-mortem needed.
+- **What was wrong and why:** The slope of 0.87 is slightly below the band; the counting pass has a fixed start-up cost that matters at the smallest size (not analysed further).
 
 ### P13. I1_closest: closest_dc vs brute_force, n = 125..2000
 
@@ -190,11 +190,11 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
 | Brute-force operations n(n-1)/2 | 1,999,000 at n=2000 | HIT |
-| closest_dc time slope 1.2 (±0.2) | 1.33 | MISS |
-| closest_dc faster by 12 times (5 to 40) at n=2000 | 28 times | HIT |
-| Crossover between n=125 and n=500 | D&C already faster at n=125 (0.31 ms vs 2.2 ms) | MISS |
+| closest_dc time slope 1.2 (±0.2) | 1.18 | HIT |
+| closest_dc faster by 12 times (5 to 40) at n=2000 | 48 times | MISS |
+| Crossover between n=125 and n=500 | D&C already faster at n=125 (0.39 ms vs 1.7 ms) | MISS |
 
-- **What was wrong and why:** At n=125 the brute force already costs 7750 evaluations, so divide and conquer wins immediately. The crossover lies below the smallest measured size.
+- **What was wrong and why:** At n=125 the brute force already costs 7750 evaluations, so divide and conquer wins immediately. The crossover lies below the smallest measured size. The advantage at n=2000 (48 times) exceeded the upper tolerance of 40.
 
 ### P14. I2_mult: karatsuba vs grade_school, 64..2048 digits
 
@@ -204,8 +204,8 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
 | Digit-multiplication slope: Karatsuba 1.55 (±0.15), grade school 2.00 | 1.58 and 2.00 | HIT |
-| Time crossover between 512 and 2048 digits | Karatsuba ahead from 128 digits (64 digits: equal) | MISS |
-| Karatsuba faster by 1.3 times (0.8 to 2.5) at 2048 digits | 3.9 times | MISS |
+| Time crossover between 512 and 2048 digits | Karatsuba ahead from 128 digits (at 64 digits it is about 7 percent slower) | MISS |
+| Karatsuba faster by 1.3 times (0.8 to 2.5) at 2048 digits | 4.1 times | MISS |
 
 - **What was wrong and why:** The overhead of the digit-list additions was overestimated; the cutoff of 16 digits keeps the base case cheap (not analysed further).
 
@@ -221,10 +221,10 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
 | Operation (cell) slope 2.00 (±0.02) | 2.021 | MISS |
-| Time slope 2.8 (±0.3) | 2.87 | HIT |
-| Time at n=256: 1.5 s (0.8 to 4 s) | 0.34 s | MISS |
-| Exhaustive growth base about 3 (2.5 to 3.5) | 3.2 in time (3.0 in calls) | HIT |
-| mcm_dp faster from n=8 | faster at n=11 by 266 times (n=8 not checked separately) | HIT |
+| Time slope 2.8 (±0.3) | 2.91 | HIT |
+| Time at n=256: 1.5 s (0.8 to 4 s) | 0.41 s | MISS |
+| Exhaustive growth base about 3 (2.5 to 3.5) | 3.0 in time and in calls | HIT |
+| mcm_dp faster from n=8 | faster at every size from n=6 (0.02 ms vs 0.8 ms at n=8) | HIT |
 
 - **What was wrong and why:** The cell-slope missed the stated tolerance by 0.001. The absolute time was overestimated for the same reason as in P2.
 
@@ -236,7 +236,7 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
 | Operation slope 2.00 (±0.02) | 1.99 | HIT |
-| Time slope 2.0 (±0.15) | 2.05 | HIT |
+| Time slope 2.0 (±0.15) | 2.04 | HIT |
 | Exhaustive calls = 2^L | 262,144 at L=18 | HIT |
 
 - **What was wrong and why:** No post-mortem needed.
@@ -250,7 +250,7 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 |---|---|---|
 | Backtracking solves n up to 320 with no DNF; nodes at n=320 below 5,000 (below 20,000) | 85 nodes | HIT |
 | Exhaustive operations between 2^(n-4) and 2^n | 58,740 at n=20 (2^16 = 65,536) | MISS |
-| Exhaustive semi-log fit poor (R² below 0.9) | R² 0.995 | MISS |
+| Exhaustive semi-log fit poor (R² below 0.9) | R² 0.991 | MISS |
 
 - **What was wrong and why:** The planted assignment happened to lie late in the binary order for every size, so the fit was clean. The statement about a poor fit was an expectation about randomness, and the sample did not show it.
 
@@ -274,10 +274,10 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
-| Faster from n=7 (6 to 8) | Exhaustive faster at n=7 and n=8; crossover at n=9 | MISS |
-| Operation ratio exhaustive/branch and bound at n=10 at least 20 | 1.74 (362,880 vs 208,081) | MISS |
+| Faster from n=7 (6 to 8) | Exhaustive faster at n=7 (1.8 ms vs 2.3 ms); branch and bound faster from n=8 | HIT |
+| Operation ratio exhaustive/branch and bound at n=10 at least 20 | 6.5 (362,880 vs 55,836) | MISS |
 
-- **What was wrong and why:** A bound on the current path length alone prunes little for Manhattan distances, because many partial paths are short. A stronger bound (minimum spanning tree of the remaining sites) is needed for real pruning.
+- **What was wrong and why:** The time prediction held, but the pruning was weaker than predicted (6.5 times fewer nodes, although 14 times less time at 10 sites). A bound on the current path length alone prunes only part of the tree for Manhattan distances; a stronger bound (minimum spanning tree of the remaining sites) would prune more.
 
 ### P20. H4: vc_search vs vc_exhaustive on random trees
 
@@ -287,8 +287,8 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 | Prediction (tolerance) | Measured | Verdict |
 |---|---|---|
 | vc_search node slope 1.0 (±0.15) | 1.02 | HIT |
-| vc_search time slope 2.0 (±0.4) | 2.09 | HIT |
-| vc_exhaustive slower from n=10 | 779 times slower at n=16 (smaller sizes not checked separately) | HIT |
+| vc_search time slope 2.0 (±0.4) | 2.00 | HIT |
+| vc_exhaustive slower from n=10 | 741 times slower at n=16 (smaller sizes not checked separately) | HIT |
 
 - **What was wrong and why:** No post-mortem needed.
 
@@ -296,4 +296,4 @@ Post-run notes were written on 2026-11-27 after the final run (results of 16:14 
 
 ## Summary
 
-36 of 65 numerical predictions were inside their tolerance and 29 were outside. Exact operation counts (2^n, n(n-1)/2, 2n and 40n for the searches, 2^L, the BFS count) were all right. The misses fall into three groups: **constants of Python code** (P1, P2, P11, P15, P19-time) were overestimated by a factor of 2 to 10; **operation definitions** (P8) were not applied consistently; and **properties of the data** that could have been read from the Iteration 1 description (P4, P5) were assumed instead of checked. The one design flaw was the early exit of the route experiment (P7). The tour prediction (P19) was the largest miss: pruning with a length bound alone is weak. For future rounds, a ten-second pilot run on the smallest size should calibrate the constants before predictions are written.
+39 of 65 numerical predictions were inside their tolerance and 26 were outside. Exact operation counts (2^n, n(n-1)/2, 2n and 40n for the searches, 2^L, the BFS count) were all right. The misses fall into three groups: **constants of Python code** (P1, P2, P11, P15) were overestimated by a factor of 2 to 10; **operation definitions** (P8) were not applied consistently; and **properties of the data** that could have been read from the Iteration 1 description (P5) were assumed instead of checked. The one design flaw was the early exit of the route experiment (P7). The advantage of the faster algorithms was underestimated in P13 and P14 (closest pair 48 times, Karatsuba 4.1 times), and the pruning of the tour search (P19) was weaker than predicted. For future rounds, a ten-second pilot run on the smallest size should calibrate the constants before predictions are written.

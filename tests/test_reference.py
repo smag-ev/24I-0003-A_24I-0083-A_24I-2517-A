@@ -3,7 +3,7 @@ from src import mod_a, mod_b, mod_c, mod_e, mod_f, mod_g, mod_h
 from src.loader import get
 import ref_impl as ref
 
-S = [f"24-{i:02d}" for i in range(20)]
+from conftest import S_IDS as S
 
 
 @pytest.mark.parametrize("cid", S)

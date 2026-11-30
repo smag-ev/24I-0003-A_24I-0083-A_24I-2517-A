@@ -1,22 +1,22 @@
 # LIFELINE — Algorithmic Relief-Command Engine
 
-A decision-support engine for a disaster-relief command. Six operational decisions are modelled as computational problems, solved with from-scratch algorithms, and combined in a seven-day relief campaign played on a 50-case synthetic dataset (seed 24, version `iter1-seed24-v1`).
+A decision-support engine for a disaster-relief command. Six operational decisions are modelled as computational problems, solved with from-scratch algorithms, and combined in a seven-day relief campaign played on cases of the LIFELINE master dataset (`master_release_v1`).
 
 Repository: see `repository.txt`.
 
 ## Setup and run
 
-Python 3.10+ is required.
+Python 3.10+ is required. Copy the master release CSV files and CHECKSUMS.txt into `data/master_release_v1/` first.
 
 ```bash
 python -m pip install -r requirements.txt
-python run.py all        # everything in sequence, about 4 minutes
+python run.py all        # everything in sequence
 ```
 
-`python run.py all` runs: dataset load with checksum, static run on 50 cases, seven-day campaign, experiments, plots and the 72 tests.
+`python run.py all` runs: SHA-256 check of the master CSVs, static run on the sample, seven-day campaign, experiments, plots and the tests.
 
 Single steps: `python run.py static | campaign | experiments | plots | tests`.
-Options: `--cases 24-47 24-48` (campaign cases), `--rounds 1 2` (experiment rounds), `--data path/to/cases.xlsx`.
+Options: `--data folder` (default `data/master_release_v1`), `--seed 24`, `--n 12` (cases per tier in the sample), `--cases id id` (campaign cases), `--rounds 1 2` (experiment rounds), `--no-verify` (skip the checksum).
 Tests only: `python -m pytest tests`.
 
 ## Project layout
@@ -28,7 +28,7 @@ report.pdf / .docx   final project report
 repository.txt       GitHub link
 members.txt          members
 run.py               single entry point
-data/                cases.xlsx and its SHA-256
+data/master_release_v1/   the master release CSV files and CHECKSUMS.txt (copied here)
 src/                 loader, validation, modules mod_a..mod_i, campaign, invariants, pool, static_run, experiments, plots
 tests/               test_modules (unit), test_campaign (integration), test_reference, test_faults (fault injection)
 results/             results.csv, growth_fits.csv, comparison_tables.csv, campaign_results.csv,
@@ -70,7 +70,7 @@ Ordering/queues: comparisons plus moves (swap = 2). Search: character comparison
 
 ## Libraries and measurement
 
-`openpyxl` (loading), `numpy`/`scipy` (percentiles, regression), `matplotlib` (plots), `pytest`. No library routine performs a core algorithm; Python's `sorted` only orders inputs (Kruskal edges, alarm stream, crate ratios). Timing: one discarded warm-up, median and IQR of 5 runs, single thread, loading excluded; memory is the `tracemalloc` peak of one extra run. Hardware: 2 vCPU Linux container, CPython 3. The per-run DNF limit is 10 s (statement: 300 s); no run reached it.
+`openpyxl` (loading), `numpy`/`scipy` (percentiles, regression), `matplotlib` (plots), `pytest`. No library routine performs a core algorithm; Python's `sorted` only orders inputs (Kruskal edges, alarm stream, crate ratios). Timing: one discarded warm-up, median and IQR of 5 runs, single thread, loading excluded; memory is the `tracemalloc` peak of one extra run. Hardware: Windows, Intel Core i7-9750H, 32 GB RAM, CPython 3. On Windows there is no per-run time limit; where available (Linux/macOS) the DNF limit is 10 s (statement: 300 s). No run came near either limit (longest run 1.6 s).
 
 ## Recommendation
 
@@ -94,4 +94,5 @@ Top failure modes: (1) plans use one static map per day, so a mid-day closure ma
 - Large tours use nearest-neighbour with 2-opt and are flagged inexact.
 - Subset-sum memoisation is O(n·target) memory in the worst case.
 - Long-number operands are truncated to 500 digits.
+- Only a sample of the master release is processed: for each tier, the cases at positions seed mod 7, +7, +14, ... in master order (first N); pooled inputs join the first consecutive cases of a tier. Networks are never pooled.
 - Python timings carry interpreter overhead; ratios are more reliable than absolute times.

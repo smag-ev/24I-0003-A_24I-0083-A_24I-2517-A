@@ -5,6 +5,7 @@ from .loader import case_view, get
 from .validation import validate_case
 
 LIMIT = 60
+HAS_ALARM = hasattr(signal, "SIGALRM")  # not available on Windows: no time limit there
 
 
 class DNF(Exception):
@@ -16,8 +17,9 @@ def _alarm(*_):
 
 
 def timed(f, *a):
-    signal.signal(signal.SIGALRM, _alarm)
-    signal.alarm(LIMIT)
+    if HAS_ALARM:
+        signal.signal(signal.SIGALRM, _alarm)
+        signal.alarm(LIMIT)
     t = time.perf_counter()
     try:
         r = f(*a)
@@ -25,7 +27,8 @@ def timed(f, *a):
     except DNF:
         return None, time.perf_counter() - t, "DNF"
     finally:
-        signal.alarm(0)
+        if HAS_ALARM:
+            signal.alarm(0)
 
 
 def run_case(case):

@@ -8,6 +8,7 @@ from .loader import get
 DNF_S = 10  # per-run limit (statement: 300 s; reduced to bound the total run, see README)
 COLS = ["module", "experiment", "algorithm", "instance", "size", "size2", "time_s", "time_iqr_s", "ops", "mem_bytes", "status", "note"]
 SEED = 24
+HAS_ALARM = hasattr(signal, "SIGALRM")  # not available on Windows: no time limit there
 
 
 class _T(Exception):
@@ -19,14 +20,16 @@ def _h(*_):
 
 
 def measure(fn, args):
-    signal.signal(signal.SIGALRM, _h)
-    signal.setitimer(signal.ITIMER_REAL, DNF_S)
+    if HAS_ALARM:
+        signal.signal(signal.SIGALRM, _h)
+        signal.setitimer(signal.ITIMER_REAL, DNF_S)
     try:
         t = time.perf_counter(); fn(*args); w = time.perf_counter() - t   # discarded warm-up
     except _T:
         return None
     finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
+        if HAS_ALARM:
+            signal.setitimer(signal.ITIMER_REAL, 0)
     ts = []
     for _ in range(5):
         t = time.perf_counter(); res = fn(*args); ts.append(time.perf_counter() - t)
@@ -41,6 +44,8 @@ def measure(fn, args):
 class Runner:
     def __init__(self, views):
         self.v = list(views.values())
+        self.tier = {t: [x for x in self.v if x['tier'] == t] for t in 'SMLX'}
+        self.trap49 = None
         self.rows = []
 
     def series(self, module, exp, alg, sizes, build, fn, instance, note="", q=None):
@@ -72,7 +77,7 @@ def run_round(R, rnd, master):
     v = R.v
     rr = random.Random(SEED)
     if rnd == 1:
-        cr = lambda n: pool.pool_crates(v[20:], n)
+        cr = lambda n: pool.pool_crates(R.tier['M'], n)
         small = lambda n: (cr(n), sum(c[2] for c in cr(n)) // 3)
         big = lambda n: (cr(n), sum(c[2] for c in cr(n)) // 4)
         R.series("A", "A1_small", "exhaustive", [10, 12, 14, 16, 18, 20, 22], small, mod_a.exhaustive, "pooled crates")
@@ -80,13 +85,13 @@ def run_round(R, rnd, master):
         R.series("A", "A1_small", "greedy_ratio", [10, 12, 14, 16, 18, 20, 22], small, mod_a.greedy, "pooled crates")
         for alg, f in (("knapsack_dp", mod_a.dp), ("greedy_ratio", mod_a.greedy)):
             R.series("A", "A2_scale", alg, [100, 200, 400, 800, 1600], big, f, "pooled crates, W=sum/4", lambda r: f"value={r['value']}")
-        w = lambda n: (pool.pool_windows(v[20:], n),)
+        w = lambda n: (pool.pool_windows(R.tier['M'], n),)
         R.series("C", "C1_small", "exhaustive", [8, 10, 12, 14, 16, 18], w, lambda ws: mod_c.exhaustive(ws), "pooled windows")
         R.series("C", "C1_small", "eft_greedy", [8, 10, 12, 14, 16, 18], w, mod_c.greedy_count, "pooled windows")
         for alg, f in (("eft_greedy", mod_c.greedy_count), ("earliest_start", mod_c.first_start), ("weighted_dp", mod_c.dp_value)):
             R.series("C", "C2_scale", alg, [250, 500, 1000, 2000, 4000], w, f, "pooled windows", lambda r: f"count={r.get('count', '')} value={r.get('value', '')}")
-        al = lambda n: (pool.pool_alarms(v[20:], n),)
-        burst = lambda n: ([(a[0], 0, a[2]) for a in pool.pool_alarms(v[20:], n)],)
+        al = lambda n: (pool.pool_alarms(R.tier['M'], n),)
+        burst = lambda n: ([(a[0], 0, a[2]) for a in pool.pool_alarms(R.tier['M'], n)],)
         for alg, f in (("heap_queue", mod_d.heap_release), ("insertion_list", mod_d.insertion_release)):
             R.series("D", "D1_stream", alg, [250, 500, 1000, 2000, 4000], al, f, "pooled alarm stream", lambda r: f"last_release_tick={max(r['ticks'])}")
             R.series("D", "D2_burst", alg, [250, 500, 1000, 2000, 4000], burst, f, "all alarms at tick 0")
@@ -100,13 +105,14 @@ def run_round(R, rnd, master):
         for alg, f in (("kruskal", mod_f.kruskal), ("prim_heap", mod_f.prim)):
             R.series("F", "F1_scale", alg, [250, 500, 1000, 2000, 4000], mg, f, "synthetic connected graph E=3V")
     if rnd == 3:
-        logs = [("".join(x["text"] for x in sorted(get(master[k], "radio_log"), key=lambda x: x["part"]))) for k in master]
-        nm = logs[49]
+        txt = lambda k: "".join(x["text"] for x in sorted(get(master[k], "radio_log"), key=lambda x: x["part"]))
+        nm = txt(R.trap49)
         pat = "A" * 39 + "B"
         s = lambda n: (nm[:n], pat)
         for alg, f in (("kmp", mod_e.kmp_search), ("naive_search", mod_e.naive_search)):
             R.series("E", "E1_nearmiss", alg, [3000, 6000, 12000, 24000, 48000], s, f, "case 24-49 log, 40-symbol near-miss pattern")
-        joined = "_".join(logs[40:49])
+        joined = "_".join(txt(k) for k in master if master[k]["meta"]["tier"] in "LX")
+        assert len(joined) >= 80000, "need more L/X cases for the log experiments (--pool)"
         p2 = joined[3000:3012]
         s2 = lambda n: (joined[:n], p2)
         for alg, f in (("kmp", mod_e.kmp_search), ("naive_search", mod_e.naive_search)):
